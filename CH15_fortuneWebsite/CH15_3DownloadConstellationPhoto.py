@@ -33,14 +33,14 @@ photos = []
 for con in cons:
     pict = con.a.img['src']
     photos.append(pict_url+pict)
-print(photos)
+
 destDir = 'out15_3'
 if os.path.exists(destDir) == False:
     os.mkdir(destDir)
 
 print("搜尋到的圖片數量=",len(photos))
 for photo in photos:
-    picture = requests.get(photo)
+    picture = s.get(photo)
     picture.raise_for_status()
     print(f"{photo} 圖片下載成功.")
     pictFIle = open(os.path.join(destDir,os.path.basename(photo)),'wb')
